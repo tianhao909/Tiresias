@@ -969,6 +969,7 @@ def dlas_sim_jobs(gputime=False, solve_starvation=0):
 
     TODO:  2. add move_back for avoiding starvation
     '''
+    # import pdb; pdb.set_trace()
     end_events = list()
     next_job_jump = sys.maxint
     while (len(JOBS.job_events) + len(JOBS.runnable_jobs))> 0:
@@ -1058,6 +1059,7 @@ def dlas_sim_jobs(gputime=False, solve_starvation=0):
                     rjob['rank'] = get_gittins_index(j_gt)
 
             elif 'PENDING' == rjob['status']:
+                # import pdb; pdb.set_trace()
                 tmp = int(event_time - rjob['last_check_time']) 
                 rjob['last_check_time'] = event_time
                 rjob['pending_time'] = int(rjob['pending_time'] + tmp) #this is the total pending_time
